@@ -9,6 +9,11 @@ type SignUpSuccessClientProps = {
   email: string
 }
 
+const APP_URL = process.env.REACT_APP_API_URL ?? ''
+const EMAIL_REDIRECT_URL = APP_URL
+  ? `${APP_URL.replace(/\/$/, '')}/auth/callback`
+  : '/auth/callback'
+
 export default function SignUpSuccessClient({
   email,
 }: SignUpSuccessClientProps) {
@@ -32,7 +37,7 @@ export default function SignUpSuccessClient({
         type: 'signup',
         email,
         options: {
-          emailRedirectTo: 'http://localhost:3000/auth/callback',
+          emailRedirectTo: EMAIL_REDIRECT_URL,
         },
       })
 

@@ -5,6 +5,10 @@ import { createClient } from '@/lib/supabase/server'
 export const runtime = 'nodejs'
 
 const EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
+const APP_URL = process.env.REACT_APP_API_URL ?? ''
+const EMAIL_REDIRECT_URL = APP_URL
+  ? `${APP_URL.replace(/\/$/, '')}/auth/callback`
+  : '/auth/callback'
 
 async function validateEmailDomain(email: string) {
   const domain = email.split('@')[1]
@@ -54,7 +58,7 @@ export async function POST(request: NextRequest) {
       email,
       password,
       options: {
-        emailRedirectTo: 'http://localhost:3000/auth/callback',
+        emailRedirectTo: EMAIL_REDIRECT_URL,
       },
     })
 
